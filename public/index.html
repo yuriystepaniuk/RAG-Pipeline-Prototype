@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Knowledge Search System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🔍 Knowledge Search System</h1>
+        <p>Retrieval-Augmented Generation System</p>
+      </header>
+
+      <div class="main-content">
+        <!-- Document Upload Section -->
+        <section class="upload-section">
+          <h2>📤 Document Upload</h2>
+          <div class="upload-area">
+            <label for="fileInput" class="custom-file-label" id="dropzone">
+              <span id="fileLabelText">Choose or drag a file here</span>
+              <input type="file" id="fileInput" accept=".pdf,.txt,.md" />
+            </label>
+            <button id="uploadBtn" class="btn btn-primary">Upload</button>
+          </div>
+          <div id="uploadStatus" class="status"></div>
+          <div class="info">
+            <small>Supported formats: PDF, TXT, MD (max 10MB)</small>
+          </div>
+        </section>
+
+        <!-- Chat Section -->
+        <section class="chat-section">
+          <h2>💬 Query System</h2>
+          <div class="chat-container">
+            <div id="chatMessages" class="chat-messages">
+              <div class="welcome-message">
+                <p>👋 Hello! I'm a RAG assistant.</p>
+                <p>Upload documents above and ask me questions.</p>
+                <p>
+                  I'll find answers in the uploaded documents and provide source
+                  references.
+                </p>
+              </div>
+            </div>
+            <div class="chat-input-container">
+              <textarea
+                id="questionInput"
+                placeholder="Enter your question..."
+                rows="2"
+              ></textarea>
+              <button id="askBtn" class="btn btn-success">Ask</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Documents List -->
+        <section class="documents-section">
+          <h2>📚 Uploaded Documents</h2>
+          <div id="documentsList" class="documents-list">
+            <p class="empty-state">No documents uploaded yet</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
